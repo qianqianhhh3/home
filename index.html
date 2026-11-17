@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="My personal homepage - showcasing projects, skills, and contact information.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://xn--twt-zz0ja.xyz/index.html">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        /* 强制禁用深色模式 */
+        html, body {
+            color-scheme: light !important;
+            background-color: #ffffff !important;
+            color: #333333 !important;
+        }
+        
+        /* 移除所有元素可能的深色模式样式 */
+        * {
+            color-scheme: light !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* 强制阻止浏览器应用深色模式 */
+        @media (prefers-color-scheme: dark) {
+            html, body, * {
+                background-color: #ffffff !important;
+                color: #333333 !important;
+                color-scheme: light !important;
+            }
+        }
+    </style>
+    <title>Welcome | My Homepage</title>
+    <!-- 像素风格字体 -->
+    <style>
+        /* 基础样式 - 白色主题 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive, monospace; /* 应用像素字体 */
+            color: #333333;
+            background-color: #ffffff;
+            /* 强制使用浅色主题 */
+            background-color: #ffffff !important;
+            color: #333333 !important;
+            /* 像素字体优化 */
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            /* 移动端优化 */
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 加载容器 */
+        .loader-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* 加载卡片 - 白色主题 */
+        .loader-card {
+            background-color: #ffffff;
+            border: 2px solid #e0e0e0;
+            padding: 3rem 2rem;
+            color: #333333;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 加载标题 */
+        .loader-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #333333;
+        }
+
+        /* 加载子标题 */
+        .loader-subtitle {
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+            color: #666666;
+            line-height: 1.5;
+        }
+
+        /* 加载进度条容器 */
+        .loader-progress-container {
+            width: 100%;
+            height: 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 加载进度条填充 */
+        .loader-progress-fill {
+            height: 100%;
+            background-color: #4a9eff;
+            width: 0%;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        /* 加载进度条像素风格效果 */
+        .loader-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                transparent 100%
+            );
+            background-size: 20px 100%;
+        }
+
+        /* 加载百分比 */
+        .loader-percent {
+            position: absolute;
+            right: 8px;
+            top: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            color: #333333;
+            font-size: 0.8rem;
+        }
+
+        /* 加载状态信息 */
+        .loader-status {
+            font-size: 0.9rem;
+            color: #666666;
+            margin-bottom: 1.5rem;
+            min-height: 1.5rem;
+        }
+
+        /* 设备检测信息 */
+        .device-info {
+            font-size: 0.7rem;
+            color: #888888;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* 设备类型标签 */
+        .device-tag {
+            display: inline-block;
+            background-color: #f0f0f0;
+            color: #666666;
+            font-size: 0.6rem;
+            padding: 0.3rem 0.6rem;
+            margin: 0.2rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .loader-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .loader-title {
+                font-size: 1.5rem;
+            }
+            
+            .loader-subtitle {
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .loader-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .loader-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="fonts/fonts.css">
+</head>
+<body>
+    <div class="loader-container">
+        <div class="loader-card">
+            <h1 class="loader-title">Loading...</h1>
+            <p class="loader-subtitle">Detecting your device and preparing the perfect experience</p>
+            
+            <div class="loader-status" id="loaderStatus">Initializing system...</div>
+            
+            <div class="loader-progress-container">
+                <div class="loader-progress-fill" id="loaderProgress"></div>
+                <div class="loader-percent" id="loaderPercent">0%</div>
+            </div>
+            
+            <div class="device-info">
+                <div id="deviceDetails">Analyzing user agent...</div>
+                <div id="deviceTags" style="margin-top: 0.5rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 设备检测与自动跳转脚本
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Index page loaded. Starting device detection...');
+            
+            // 强力禁用深色模式
+            function forceLightMode() {
+                document.documentElement.style.colorScheme = 'light';
+                document.documentElement.style.backgroundColor = '#ffffff';
+                document.body.style.colorScheme = 'light';
+                document.body.style.backgroundColor = '#ffffff';
+                document.body.style.color = '#333333';
+                
+                document.documentElement.classList.remove('dark-mode', 'dark', 'dark-theme');
+                document.body.classList.remove('dark-mode', 'dark', 'dark-theme');
+                
+                let metaThemeColor = document.querySelector('meta[name="theme-color"]');
+                if (!metaThemeColor) {
+                    metaThemeColor = document.createElement('meta');
+                    metaThemeColor.name = 'theme-color';
+                    document.head.appendChild(metaThemeColor);
+                }
+                metaThemeColor.content = '#ffffff';
+                
+                let metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+                if (!metaColorScheme) {
+                    metaColorScheme = document.createElement('meta');
+                    metaColorScheme.name = 'color-scheme';
+                    document.head.appendChild(metaColorScheme);
+                }
+                metaColorScheme.content = 'light only';
+            }
+            
+            // 初始调用
+            forceLightMode();
+            
+            // 元素引用
+            const loaderStatus = document.getElementById('loaderStatus');
+            const loaderProgress = document.getElementById('loaderProgress');
+            const loaderPercent = document.getElementById('loaderPercent');
+            const deviceDetails = document.getElementById('deviceDetails');
+            const deviceTags = document.getElementById('deviceTags');
+            
+            // 进度条模拟
+            let progress = 0;
+            const targetProgress = 100;
+            const progressIncrement = 2;
+            const progressInterval = 50; // 毫秒
+            
+            // 更新状态信息
+            function updateStatus(message) {
+                loaderStatus.textContent = message;
+                console.log('Status:', message);
+            }
+            
+            // 更新进度条
+            function updateProgress(value) {
+                progress = Math.min(value, targetProgress);
+                loaderProgress.style.width = progress + '%';
+                loaderPercent.textContent = Math.round(progress) + '%';
+            }
+            
+            // 添加设备标签
+            function addDeviceTag(text, color) {
+                const tag = document.createElement('span');
+                tag.className = 'device-tag';
+                tag.textContent = text;
+                if (color) {
+                    tag.style.backgroundColor = color;
+                }
+                deviceTags.appendChild(tag);
+            }
+            
+            // 设备检测函数 - 只基于用户代理字符串
+            function detectDeviceByUA() {
+                updateStatus('Analyzing user agent string...');
+                updateProgress(20);
+                
+                // 获取用户代理字符串
+                const ua = navigator.userAgent.toLowerCase();
+                
+                // 移动设备检测
+                const isMobile = /mobile|android|iphone|ipod|phone|blackberry|windows phone/i.test(ua);
+                
+                // 平板设备检测
+                const isTablet = /tablet|ipad|android(?!.*mobile)/i.test(ua);
+                
+                // 确定设备类型
+                let deviceType = 'desktop';
+                let redirectTo = 'desktop.html';
+                
+                if (isMobile || isTablet) {
+                    deviceType = 'mobile';
+                    redirectTo = 'phone.html';
+                }
+                
+                // 更新设备信息
+                const deviceInfo = {
+                    userAgent: navigator.userAgent,
+                    isMobile: isMobile,
+                    isTablet: isTablet,
+                    isDesktop: !isMobile && !isTablet,
+                    deviceType: deviceType,
+                    redirectTo: redirectTo
+                };
+                
+                updateStatus('Device analysis complete...');
+                updateProgress(60);
+                
+                return deviceInfo;
+            }
+            
+            // 显示设备信息
+            function displayDeviceInfo(info) {
+                // 显示设备详情
+                let detailsText = `User Agent: ${info.userAgent.substring(0, 60)}${info.userAgent.length > 60 ? '...' : ''}`;
+                
+                deviceDetails.textContent = detailsText;
+                
+                // 添加设备类型标签
+                if (info.isMobile) addDeviceTag('Mobile Device', '#4a9eff');
+                if (info.isTablet) addDeviceTag('Tablet', '#4a9eff');
+                if (info.isDesktop) addDeviceTag('Desktop', '#4a9eff');
+                
+                // 根据用户代理添加平台标签
+                if (/android/i.test(info.userAgent)) addDeviceTag('Android', '#3ddc84');
+                if (/iphone|ipad|ipod/i.test(info.userAgent)) addDeviceTag('iOS', '#8e8e93');
+                if (/windows/i.test(info.userAgent)) addDeviceTag('Windows', '#0078d7');
+                if (/macintosh|mac os/i.test(info.userAgent)) addDeviceTag('macOS', '#000000');
+                if (/linux/i.test(info.userAgent)) addDeviceTag('Linux', '#fbbd08');
+                
+                updateStatus(`Detected: ${info.deviceType.toUpperCase()} device`);
+                updateProgress(80);
+            }
+            
+            // 执行跳转
+            function performRedirect(info) {
+                updateStatus(`Redirecting to ${info.redirectTo}...`);
+                updateProgress(95);
+                
+                // 模拟短暂延迟，让用户看到结果
+                setTimeout(() => {
+                    updateProgress(100);
+                    updateStatus(`Redirecting to ${info.redirectTo}...`);
+                    
+                    // 再延迟一会儿，让进度条完成
+                    setTimeout(() => {
+                        console.log(`Redirecting to: ${info.redirectTo}`);
+                        window.location.href = info.redirectTo;
+                    }, 500);
+                }, 1000);
+            }
+            
+            // 启动设备检测流程
+            function startDetection() {
+                updateStatus('Starting device detection...');
+                updateProgress(10);
+                
+                // 模拟进度条增长
+                const progressTimer = setInterval(() => {
+                    if (progress < 100) {
+                        updateProgress(progress + progressIncrement);
+                    } else {
+                        clearInterval(progressTimer);
+                    }
+                }, progressInterval);
+                
+                // 执行设备检测
+                setTimeout(() => {
+                    const deviceInfo = detectDeviceByUA();
+                    displayDeviceInfo(deviceInfo);
+                    
+                    // 执行跳转
+                    setTimeout(() => {
+                        performRedirect(deviceInfo);
+                    }, 1500);
+                }, 800);
+            }
+            
+            // 启动检测
+            startDetection();
+            
+            // 控制台信息
+            console.log('Index page initialized.');
+            console.log('User Agent:', navigator.userAgent);
+            console.log('Full UA Analysis:', detectDeviceByUA());
+            
+            // 页面可见性变化时也强制浅色模式
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) {
+                    setTimeout(function() {
+                        document.documentElement.style.colorScheme = 'light';
+                        document.body.style.colorScheme = 'light';
+                    }, 100);
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5bd397849039656',t:'MTc5NDkwMjY2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5bd397849039656',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

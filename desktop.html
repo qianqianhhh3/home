@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200">
+    <meta name="description" content="Welcome to my personal homepage - showcasing projects, skills, and contact information.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="desktop.html">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        /* 强制禁用深色模式 */
+        html, body {
+            color-scheme: light !important;
+            background-color: #ffffff !important;
+            color: #333333 !important;
+        }
+        
+        /* 移除所有元素可能的深色模式样式 */
+        * {
+            color-scheme: light !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* 强制阻止浏览器应用深色模式 */
+        @media (prefers-color-scheme: dark) {
+            html, body, * {
+                background-color: #ffffff !important;
+                color: #333333 !important;
+                color-scheme: light !important;
+            }
+        }
+    </style>
+    <title>Welcome | My Homepage</title>
+    <!-- 像素风格字体 -->
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive, monospace; /* 应用像素字体 */
+            overflow: hidden;
+            height: 100vh;
+            color: #333333;
+            background-color: #ffffff;
+            /* 强制使用浅色主题 */
+            background-color: #ffffff !important;
+            color: #333333 !important;
+            /* 像素字体优化 */
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        /* 页面容器 */
+        .page-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 页面通用样式 */
+        .page {
+            position: absolute;
+            top: 100%; /* 初始位置在屏幕下方 */
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            transition: top 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        /* 当前活动页面 */
+        .page.active {
+            top: 0;
+        }
+        
+        /* 欢迎页面特殊处理 - 修复：移除内联top:0 */
+        .welcome-page {
+            z-index: 4; /* 欢迎页在最上层 */
+        }
+        
+        /* 确保欢迎页面激活时在顶部 */
+        .welcome-page.active {
+            top: 0;
+        }
+        
+        /* 技能树页面 */
+        .skill-page {
+            background-color: #1a1a1a; /* 与欢迎页左侧背景一致 */
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+        }
+        
+        /* 收藏页面 */
+        .favorite-page {
+            background-color: #1a1a1a;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+        }
+        
+        /* 关于我页面 */
+        .about-page {
+            background-color: #1a1a1a;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+        }
+        
+        /* 主容器 */
+        .container {
+            display: flex;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 左侧深色区域 */
+        .left-section {
+            flex: 0 0 50%; /* 固定50%宽度 */
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            position: relative;
+            z-index: 1;
+            /* 斜向分割效果 */
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+        }
+
+        .left-section .content {
+            max-width: 85%; /* 限制内容宽度 */
+            width: 100%;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 400; /* 像素字体通常不需要粗体 */
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0; /* 像素字体通常不需要字距调整 */
+        }
+
+        .subtitle {
+            font-size: 1.2rem; /* 像素字体通常需要稍大字号以保证清晰度 */
+            font-weight: 400;
+            margin-bottom: 0; /* 移除了多余的底部间距 */
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        /* 右侧图片区域 - 与整体背景统一为白色 */
+        .right-section {
+            flex: 0 0 50%; /* 固定50%宽度 */
+            background-color: #ffffff; /* 与整体背景统一为白色 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+            position: relative;
+            z-index: 1;
+            /* 斜向分割效果 */
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff; /* 统一为白色背景 */
+            border-radius: 0; /* 移除圆角 */
+            overflow: hidden;
+            position: relative;
+            /* 禁用阴影 */
+            box-shadow: none;
+        }
+
+        /* 图片样式 */
+        .content-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background-color: #ffffff; /* 统一为白色背景 */
+        }
+        
+        /* 技能树卡片容器 */
+        .skill-card {
+            width: 90%;
+            max-width: 1000px;
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            padding: 3rem;
+            position: relative;
+        }
+        
+        /* 技能树标题 */
+        .skill-title {
+            color: #f0f0f0;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* 技能容器 */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+        
+        /* 单个技能项 */
+        .skill-item {
+            margin-bottom: 2rem;
+        }
+        
+        .skill-name {
+            color: #f0f0f0;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .skill-name span {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* 进度条容器 */
+        .progress-bar-container {
+            width: 100%;
+            height: 24px;
+            background-color: #333;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+        
+        /* 进度条填充 */
+        .progress-bar-fill {
+            height: 100%;
+            background-color: #4a9eff;
+            width: 0;
+            transition: width 1.5s ease-out;
+            position: relative;
+        }
+        
+        /* 进度条像素风格效果 */
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 100%
+            );
+            background-size: 20px 100%;
+        }
+        
+        /* 进度百分比 */
+        .progress-percent {
+            position: absolute;
+            right: 8px;
+            top: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            color: #f0f0f0;
+            font-size: 0.9rem;
+        }
+        
+        /* 收藏页面卡片容器 */
+        .favorite-card {
+            width: 90%;
+            max-width: 1200px;
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            padding: 3rem;
+            position: relative;
+        }
+        
+        /* 收藏页面标题 */
+        .favorite-title {
+            color: #f0f0f0;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* 收藏项目网格 */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* 单个收藏项目卡片 - 修改为支持背景图片 */
+        .favorite-item {
+            border: 2px solid #444;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            /* 确保卡片内容在背景之上 */
+            z-index: 1;
+        }
+        
+        /* 背景图片容器 */
+        .favorite-item-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            transition: transform 0.5s;
+        }
+        
+        /* 背景压暗效果 */
+        .favorite-item-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); /* 压暗效果，可以调整透明度 */
+        }
+        
+        /* 悬停效果 - 背景放大 */
+        .favorite-item:hover .favorite-item-bg {
+            transform: scale(1.05);
+        }
+        
+        .favorite-item:hover {
+            border-color: #4a9eff;
+        }
+        
+        /* 收藏项目标题 */
+        .favorite-item-title {
+            color: #f0f0f0;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* 收藏项目描述 */
+        .favorite-item-desc {
+            color: #ddd;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            flex-grow: 1;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* 收藏项目标签 */
+        .favorite-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .favorite-tag {
+            background-color: rgba(68, 68, 68, 0.8);
+            color: #ccc;
+            font-size: 0.7rem;
+            padding: 0.3rem 0.6rem;
+        }
+        
+        /* 关于我页面卡片容器 */
+        .about-card {
+            width: 90%;
+            max-width: 1200px;
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            padding: 4rem;
+            position: relative;
+        }
+        
+        /* 关于我页面标题 */
+        .about-title {
+            color: #f0f0f0;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* 关于我内容容器 */
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+        }
+        
+        /* 头像区域 */
+        .about-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid #444;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .about-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 个人信息 */
+        .about-info {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .about-name {
+            color: #f0f0f0;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .about-role {
+            color: #4a9eff;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* 个人描述 */
+        .about-description {
+            color: #ddd;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+        
+        /* 联系信息 */
+        .about-contact {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            color: #4a9eff;
+        }
+        
+        .contact-label {
+            color: #aaa;
+            font-size: 0.7rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .contact-value {
+            color: #f0f0f0;
+            font-size: 0.8rem;
+        }
+        
+        /* 导航按钮 - 修改为默认隐藏，鼠标靠近底部时显示 */
+        .nav-button {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            color: #f0f0f0;
+            font-family: 'Press Start 2P', cursive, monospace;
+            font-size: 0.9rem;
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s, opacity 0.5s ease;
+            z-index: 5;
+            opacity: 0; /* 默认隐藏 */
+        }
+        
+        .nav-button:hover {
+            background-color: #4a9eff;
+            border-color: #4a9eff;
+            opacity: 1 !important; /* 悬停时强制显示 */
+        }
+        
+        /* 返回按钮 */
+        .back-button {
+            left: 2rem;
+            right: auto;
+        }
+        
+        /* 滚动提示 */
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #aaa;
+            font-size: 0.8rem;
+            text-align: center;
+            animation: bounce 2s infinite;
+            z-index: 5;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+        
+        /* 页面指示器 */
+        .page-indicator {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: #aaa;
+            font-size: 0.9rem;
+            z-index: 5;
+        }
+        
+        /* 欢迎页的按钮始终显示 */
+        .welcome-page .nav-button {
+            opacity: 1;
+        }
+    </style>
+<link rel="stylesheet" href="fonts/fonts.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- 页面指示器 -->
+        <div class="page-indicator" id="pageIndicator">Page 1/4</div>
+        
+        <!-- 欢迎页面 -->
+        <div class="page welcome-page active" id="welcomePage">
+            <div class="container">
+                <!-- 左侧深色文字区域 -->
+                <section class="left-section">
+                    <div class="content">
+                        <h1 class="main-title">Welcome to My Homepage</h1>
+                        <!-- 修改副标题，移除其他描述 -->
+                        <p class="subtitle">一个并不太完美的个人空间</p>
+                    </div>
+                </section>
+                
+                <!-- 右侧图片区域 -->
+                <section class="right-section">
+                    <div class="image-container">
+                        <div class="image-placeholder">
+                            <!-- 图片显示区域 -->
+                            <img src="hero.png" alt="Sample Image" class="content-image">
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- 滚动提示 -->
+            <div class="scroll-hint">Scroll down or use button →</div>
+            
+            <!-- 导航到技能树页面的按钮 -->
+            <button class="nav-button" id="toSkillBtn">View Skills →</button>
+        </div>
+        
+        <!-- 技能树页面 -->
+        <div class="page skill-page" id="skillPage">
+            <div class="skill-card">
+                <h2 class="skill-title">My Skill Tree</h2>
+                
+                <div class="skills-container">
+                    <!-- 左侧技能列 -->
+                    <div class="skills-column">
+                        <div class="skill-item">
+                            <div class="skill-name">HTML/CSS <span>Frontend Basics</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" data-percent="90"></div>
+                                <div class="progress-percent">90%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">JavaScript <span>Frontend Logic</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" data-percent="85"></div>
+                                <div class="progress-percent">85%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">Kotlin <span>Android development</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" data-percent="91"></div>
+                                <div class="progress-percent">91%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">Node.js <span>Backend Runtime</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" data-percent="75"></div>
+                                <div class="progress-percent">75%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 右侧技能列 -->
+                    <div class="skills-column">
+                        <div class="skill-item">
+                            <div class="skill-name">Python <span>General Purpose</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" data-percent="88"></div>
+                                <div class="progress-percent">88%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">Java <span>Traditional Android dev</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" data-percent="92"></div>
+                                <div class="progress-percent">92%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">flutter <span>Cross-platform dev</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" data-percent="70"></div>
+                                <div class="progress-percent">70%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-name">Linux <span>Server maintenance</span></div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" data-percent="78"></div>
+                                <div class="progress-percent">78%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 滚动提示 -->
+            <div class="scroll-hint">Scroll up/down or use buttons</div>
+            
+            <!-- 导航按钮 -->
+            <button class="nav-button back-button" id="toWelcomeBtn1">← Home</button>
+            <button class="nav-button" id="toFavoriteBtn1">Favorites →</button>
+        </div>
+        
+        <!-- 收藏页面 -->
+        <div class="page favorite-page" id="favoritePage">
+            <div class="favorite-card">
+                <h2 class="favorite-title">My Favorites</h2>
+                
+                <div class="favorites-grid">
+                    <!-- 收藏项目1 - 皮囊 -->
+                    <div class="favorite-item">
+                        <div class="favorite-item-bg" style="background-image: url('img/pinang.jpg');"></div>
+                        <h3 class="favorite-item-title">《PiNang》</h3>
+                        <p class="favorite-item-desc">I read this book when I was in Grade Two, and it made me re-examine the world And the meaning of life</p>
+                        <div class="favorite-tags">
+                            <span class="favorite-tag">life</span>
+                            <span class="favorite-tag">literature</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 收藏项目2 - rock -->
+                    <div class="favorite-item">
+                        <div class="favorite-item-bg" style="background-image: url('img/rock.png');"></div>
+                        <h3 class="favorite-item-title">rock</h3>
+                        <p class="favorite-item-desc">I like rock, whether it's China local rock or foreign classic rock, they won't be out of date, and the spirit of the bottom of the boat is what I yearn for.</p>
+                        <div class="favorite-tags">
+                            <span class="favorite-tag">music</span>
+                            <span class="favorite-tag">daily</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 收藏项目3 - EVA -->
+                    <div class="favorite-item">
+                        <div class="favorite-item-bg" style="background-image: url('img/EVA.jpeg');"></div>
+                        <h3 class="favorite-item-title">Neon Genesis Evangelion</h3>
+                        <p class="favorite-item-desc">It was also in my second year of high school that I came into contact with it. The barriers and contradictions between people were described so clearly, which greatly changed my mind.</p>
+                        <div class="favorite-tags">
+                            <span class="favorite-tag">Hard SF</span>
+                            <span class="favorite-tag">Next generation</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 收藏项目4 - 超时空辉夜姬！ -->
+                    <div class="favorite-item">
+                        <div class="favorite-item-bg" style="background-image: url('img/Cosmic Princess Kaguya.png');"></div>
+                        <h3 class="favorite-item-title">Cosmic Princess Kaguya！</h3>
+                        <p class="favorite-item-desc">A new movie this year, in which I saw the shadow of EVA, about how to reconcile with handwriting and JOJO's courage. This is a very good work.</p>
+                        <div class="favorite-tags">
+                            <span class="favorite-tag">Hard SF</span>
+                            <span class="favorite-tag">ACG</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 滚动提示 -->
+            <div class="scroll-hint">Scroll up/down or use buttons</div>
+            
+            <!-- 导航按钮 -->
+            <button class="nav-button back-button" id="toSkillBtn2">← Skills</button>
+            <button class="nav-button" id="toAboutBtn1">About Me →</button>
+        </div>
+        
+        <!-- 关于我页面 -->
+        <div class="page about-page" id="aboutPage">
+            <div class="about-card">
+                <h2 class="about-title">About Me</h2>
+                
+                <div class="about-content">
+                    <!-- 头像区域 -->
+                    <div class="about-avatar">
+                        <!-- 您可以在这里替换为您自己的头像图片 -->
+                        <img src="img/me.jpg" alt="My Avatar">
+                    </div>
+                    
+                    <!-- 个人信息 -->
+                    <div class="about-info">
+                        <h3 class="about-name">谦谦TWT</h3>
+                        <p class="about-role">Android Developer & Tech Enthusiast</p>
+                    </div>
+                    
+                    <!-- 个人描述 -->
+                    <div class="about-description">
+                        <p>"What did you do today?"</p>
+                        
+                        <p>High school students who are confused and exploring are one of the lost people in the world.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 滚动提示 -->
+            <div class="scroll-hint">Scroll up or use button ←</div>
+            
+            <!-- 导航按钮 -->
+            <button class="nav-button back-button" id="toFavoriteBtn2">← Favorites</button>
+        </div>
+    </div>
+
+    <script>
+        // 内联JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Desktop homepage loaded successfully.');
+            
+            // 强力禁用深色模式
+            function forceLightMode() {
+                // 强制设置HTML和body的颜色方案
+                document.documentElement.style.colorScheme = 'light';
+                document.documentElement.style.backgroundColor = '#ffffff';
+                document.body.style.colorScheme = 'light';
+                document.body.style.backgroundColor = '#ffffff';
+                document.body.style.color = '#333333';
+                
+                // 移除任何可能存在的深色模式类
+                document.documentElement.classList.remove('dark-mode', 'dark', 'dark-theme');
+                document.body.classList.remove('dark-mode', 'dark', 'dark-theme');
+                
+                // 设置meta主题颜色
+                let metaThemeColor = document.querySelector('meta[name="theme-color"]');
+                if (!metaThemeColor) {
+                    metaThemeColor = document.createElement('meta');
+                    metaThemeColor.name = 'theme-color';
+                    document.head.appendChild(metaThemeColor);
+                }
+                metaThemeColor.content = '#ffffff';
+                
+                // 设置系统颜色方案meta
+                let metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+                if (!metaColorScheme) {
+                    metaColorScheme = document.createElement('meta');
+                    metaColorScheme.name = 'color-scheme';
+                    document.head.appendChild(metaColorScheme);
+                }
+                metaColorScheme.content = 'light only';
+            }
+            
+            // 初始调用
+            forceLightMode();
+            
+            
+            // 监听系统颜色模式变化，立即覆盖
+            if (window.matchMedia) {
+                const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+                darkModeMediaQuery.addListener(function(e) {
+                    console.log('System color scheme changed, forcing light mode.');
+                    forceLightMode();
+                });
+                
+                // 初始检查
+                if (darkModeMediaQuery.matches) {
+                    console.log('System dark mode detected, but forcing light mode.');
+                }
+            }
+            
+            // 页面元素
+            const welcomePage = document.getElementById('welcomePage');
+            const skillPage = document.getElementById('skillPage');
+            const favoritePage = document.getElementById('favoritePage');
+            const aboutPage = document.getElementById('aboutPage');
+            const pageIndicator = document.getElementById('pageIndicator');
+            
+            // 按钮元素
+            const toSkillBtn = document.getElementById('toSkillBtn');
+            const toWelcomeBtn1 = document.getElementById('toWelcomeBtn1');
+            const toFavoriteBtn1 = document.getElementById('toFavoriteBtn1');
+            const toSkillBtn2 = document.getElementById('toSkillBtn2');
+            const toAboutBtn1 = document.getElementById('toAboutBtn1');
+            const toFavoriteBtn2 = document.getElementById('toFavoriteBtn2');
+            
+            // 页面状态
+            const pages = [welcomePage, skillPage, favoritePage, aboutPage];
+            let currentPageIndex = 0;
+            
+            // 更新页面指示器
+            function updatePageIndicator() {
+                pageIndicator.textContent = `Page ${currentPageIndex + 1}/4`;
+            }
+            
+            // 初始化页面指示器
+            updatePageIndicator();
+            
+            // 导航到指定页面
+            function goToPage(pageIndex) {
+                if (pageIndex < 0 || pageIndex >= pages.length) return;
+                
+                // 移除所有页面的active类
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // 添加目标页面的active类
+                pages[pageIndex].classList.add('active');
+                
+                // 更新当前页面索引
+                currentPageIndex = pageIndex;
+                
+                // 更新页面指示器
+                updatePageIndicator();
+                
+                // 如果是技能页面，启动进度条动画
+                if (pageIndex === 1) {
+                    setTimeout(animateProgressBars, 500);
+                }
+                
+                console.log(`Switched to page ${pageIndex + 1}`);
+            }
+            
+            // 导航到下一页
+            function goToNextPage() {
+                const nextPageIndex = (currentPageIndex + 1) % pages.length;
+                goToPage(nextPageIndex);
+            }
+            
+            // 导航到上一页
+            function goToPrevPage() {
+                const prevPageIndex = (currentPageIndex - 1 + pages.length) % pages.length;
+                goToPage(prevPageIndex);
+            }
+            
+            // 按钮点击事件
+            toSkillBtn.addEventListener('click', function() {
+                goToPage(1);
+            });
+            
+            toWelcomeBtn1.addEventListener('click', function() {
+                goToPage(0);
+            });
+            
+            toFavoriteBtn1.addEventListener('click', function() {
+                goToPage(2);
+            });
+            
+            toSkillBtn2.addEventListener('click', function() {
+                goToPage(1);
+            });
+            
+            toAboutBtn1.addEventListener('click', function() {
+                goToPage(3);
+            });
+            
+            toFavoriteBtn2.addEventListener('click', function() {
+                goToPage(2);
+            });
+            
+            // 进度条动画函数
+            function animateProgressBars() {
+                const progressBars = document.querySelectorAll('.progress-bar-fill');
+                progressBars.forEach(bar => {
+                    const percent = bar.getAttribute('data-percent');
+                    bar.style.width = percent + '%';
+                });
+            }
+            
+            // 鼠标滚轮事件处理
+            let wheelTimeout = null;
+            
+            function handleWheelEvent(e) {
+                // 防止默认滚动行为
+                e.preventDefault();
+                
+                // 防抖处理，避免快速滚动多次触发
+                if (wheelTimeout) {
+                    clearTimeout(wheelTimeout);
+                }
+                
+                wheelTimeout = setTimeout(() => {
+                    const delta = e.deltaY || e.detail || (-e.wheelDelta);
+                    
+                    if (delta > 0) {
+                        // 向下滚动 - 前往下一页
+                        goToNextPage();
+                    } else {
+                        // 向上滚动 - 前往上一页
+                        goToPrevPage();
+                    }
+                    
+                    wheelTimeout = null;
+                }, 150); // 150ms防抖延迟
+            }
+            
+            // 触摸滑动事件处理
+            let touchStartY = 0;
+            let touchEndY = 0;
+            
+            function handleTouchStart(e) {
+                touchStartY = e.changedTouches[0].screenY;
+            }
+            
+            function handleTouchEnd(e) {
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }
+            
+            function handleSwipe() {
+                const swipeThreshold = 50; // 滑动阈值
+                const difference = touchStartY - touchEndY;
+                
+                // 向下滑动（从下往上滑）
+                if (difference > swipeThreshold) {
+                    // 前往下一页
+                    goToNextPage();
+                }
+                // 向上滑动（从上往下滑）
+                else if (difference < -swipeThreshold) {
+                    // 前往上一页
+                    goToPrevPage();
+                }
+            }
+            
+            // 添加事件监听
+            document.addEventListener('wheel', handleWheelEvent, { passive: false });
+            document.addEventListener('touchstart', handleTouchStart, { passive: true });
+            document.addEventListener('touchend', handleTouchEnd, { passive: true });
+            
+            // 键盘事件支持
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                    e.preventDefault();
+                    goToNextPage();
+                } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    goToPrevPage();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    goToPage(0);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    goToPage(3);
+                }
+            });
+            
+            // --- 新增：控制导航按钮显隐的逻辑 ---
+            let buttonHideTimeout = null;
+            const hoverZoneHeight = 100; // 鼠标距离底部多少像素时触发显示
+            
+            function handleMouseMove(e) {
+                const mouseY = e.clientY;
+                const windowHeight = window.innerHeight;
+                const distanceFromBottom = windowHeight - mouseY;
+                
+                // 如果当前活动页面是欢迎页，不处理（欢迎页按钮始终显示）
+                if (document.querySelector('.page.active').id === 'welcomePage') {
+                    return;
+                }
+                
+                // 如果鼠标靠近屏幕底部
+                if (distanceFromBottom < hoverZoneHeight) {
+                    showNavButtons();
+                } else {
+                    // 鼠标离开底部区域，延迟隐藏按钮
+                    if (buttonHideTimeout) {
+                        clearTimeout(buttonHideTimeout);
+                    }
+                    buttonHideTimeout = setTimeout(hideNavButtons, 1000); // 1秒后隐藏
+                }
+            }
+            
+            function showNavButtons() {
+                const buttons = document.querySelectorAll('.page.active .nav-button');
+                buttons.forEach(btn => {
+                    btn.style.opacity = '1';
+                });
+                // 清除可能存在的隐藏定时器
+                if (buttonHideTimeout) {
+                    clearTimeout(buttonHideTimeout);
+                    buttonHideTimeout = null;
+                }
+            }
+            
+            function hideNavButtons() {
+                const buttons = document.querySelectorAll('.page.active .nav-button');
+                buttons.forEach(btn => {
+                    // 只有当按钮未被悬停时才隐藏
+                    if (!btn.matches(':hover')) {
+                        btn.style.opacity = '0';
+                    }
+                });
+            }
+            
+            // 添加全局鼠标移动监听
+            document.addEventListener('mousemove', handleMouseMove);
+            
+            // 初始状态：隐藏所有非欢迎页的按钮
+            setTimeout(() => {
+                const welcomeButtons = document.querySelectorAll('.welcome-page .nav-button');
+                const otherButtons = document.querySelectorAll('.page:not(.active) .nav-button, .page.active:not(.welcome-page) .nav-button');
+                
+                // 欢迎页的按钮始终显示
+                welcomeButtons.forEach(btn => {
+                    btn.style.opacity = '1';
+                });
+                // 其他页的按钮初始隐藏
+                otherButtons.forEach(btn => {
+                    btn.style.opacity = '0';
+                });
+            }, 100);
+            
+            // 确保按钮在页面切换时也正确处理
+            const originalGoToPage = goToPage;
+            goToPage = function(pageIndex) {
+                originalGoToPage(pageIndex);
+                // 页面切换后，如果是欢迎页，立即显示按钮；否则，延迟隐藏
+                setTimeout(() => {
+                    if (pageIndex === 0) { // 欢迎页面
+                        const welcomeButtons = document.querySelectorAll('.welcome-page .nav-button');
+                        welcomeButtons.forEach(btn => {
+                            btn.style.opacity = '1';
+                        });
+                    } else {
+                        hideNavButtons();
+                    }
+                }, 800); // 等待页面切换动画完成
+            };
+            
+            // 控制台调试信息
+            console.log('Desktop homepage loaded successfully.');
+            console.log('Navigation methods:');
+            console.log('1. Click buttons');
+            console.log('2. Mouse wheel: Scroll down for next page, scroll up for previous page');
+            console.log('3. Touch swipe: Swipe up for next page, swipe down for previous page');
+            console.log('4. Keyboard: ArrowDown/Space for next page, ArrowUp for previous page');
+            console.log('5. Keyboard: Home for first page, End for last page');
+            console.log('Navigation buttons now hidden by default, only show when mouse near bottom');
+        });
+        
+        // 页面可见性变化时也强制浅色模式
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                setTimeout(function() {
+                    document.documentElement.style.colorScheme = 'light';
+                    document.body.style.colorScheme = 'light';
+                }, 100);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5bd39807b5b0087',t:'MTc5NDkwMjY2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5bd39807b5b0087',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

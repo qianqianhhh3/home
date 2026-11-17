@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light;">
+<head>
+    <meta charset="UTF-8">
+    <!-- 移动端viewport设置 -->
+    <!-- 网站图标 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Welcome to my personal homepage - showcasing projects, skills, and contact information.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="phone.html">
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        /* 强制禁用深色模式 */
+        html, body {
+            color-scheme: light !important;
+            background-color: #ffffff !important;
+            color: #333333 !important;
+        }
+        
+        /* 移除所有元素可能的深色模式样式 */
+        * {
+            color-scheme: light !important;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* 强制阻止浏览器应用深色模式 */
+        @media (prefers-color-scheme: dark) {
+            html, body, * {
+                background-color: #ffffff !important;
+                color: #333333 !important;
+                color-scheme: light !important;
+            }
+        }
+    </style>
+    <title>Welcome | My Homepage</title>
+    <!-- 像素风格字体 -->
+    <style>
+        /* 基础样式 - 移动端优化 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive, monospace; /* 应用像素字体 */
+            color: #333333;
+            background-color: #ffffff;
+            /* 强制使用浅色主题 */
+            background-color: #ffffff !important;
+            color: #333333 !important;
+            /* 像素字体优化 */
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            /* 移动端优化 */
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            overflow-x: hidden;
+        }
+
+        /* 移动端主容器 - 垂直滚动布局 */
+        .mobile-container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* 移动端页面 - 垂直排列 */
+        .mobile-page {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        
+        /* 欢迎页面 - 移动端全屏文字 */
+        .mobile-welcome-page {
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            text-align: center;
+        }
+        
+        /* 移动端标题 */
+        .mobile-main-title {
+            font-size: 2.2rem;
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0;
+        }
+        
+        /* 移动端副标题 */
+        .mobile-subtitle {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #aaa;
+            line-height: 1.5;
+            margin-bottom: 3rem;
+        }
+        
+        /* 移动端技能页面 */
+        .mobile-skill-page {
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            padding: 2rem 1.5rem;
+        }
+        
+        /* 移动端技能卡片 */
+        .mobile-skill-card {
+            width: 100%;
+            max-width: 600px;
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            padding: 2rem 1.5rem;
+            border-radius: 0;
+        }
+        
+        /* 移动端技能标题 */
+        .mobile-skill-title {
+            color: #f0f0f0;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* 移动端技能容器 - 单列布局 */
+        .mobile-skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+        
+        /* 移动端单个技能项 */
+        .mobile-skill-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .mobile-skill-name {
+            color: #f0f0f0;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .mobile-skill-name span {
+            color: #aaa;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+        }
+        
+        /* 移动端进度条容器 */
+        .mobile-progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background-color: #333;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+        
+        /* 移动端进度条填充 */
+        .mobile-progress-bar-fill {
+            height: 100%;
+            background-color: #4a9eff;
+            width: 0;
+            transition: width 1.5s ease-out;
+            position: relative;
+        }
+        
+        /* 移动端进度条像素风格效果 */
+        .mobile-progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 100%
+            );
+            background-size: 20px 100%;
+        }
+        
+        /* 移动端进度百分比 */
+        .mobile-progress-percent {
+            position: absolute;
+            right: 6px;
+            top: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            color: #f0f0f0;
+            font-size: 0.8rem;
+        }
+        
+        /* 移动端收藏页面 */
+        .mobile-favorite-page {
+            background-color: #1a1a1a;
+            padding: 2rem 1.5rem;
+        }
+        
+        /* 移动端收藏卡片容器 */
+        .mobile-favorite-card {
+            width: 100%;
+            max-width: 600px;
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            padding: 2rem 1.5rem;
+            border-radius: 0;
+        }
+        
+        /* 移动端收藏标题 */
+        .mobile-favorite-title {
+            color: #f0f0f0;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* 移动端收藏项目网格 - 单列布局 */
+        .mobile-favorites-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        /* 移动端单个收藏项目卡片 */
+        .mobile-favorite-item {
+            border: 2px solid #444;
+            padding: 1.5rem 1.2rem;
+            transition: all 0.3s;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            /* 确保卡片内容在背景之上 */
+            z-index: 1;
+        }
+        
+        /* 移动端背景图片容器 */
+        .mobile-favorite-item-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            transition: transform 0.5s;
+        }
+        
+        /* 移动端背景压暗效果 */
+        .mobile-favorite-item-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        /* 移动端悬停效果 - 背景放大 */
+        .mobile-favorite-item:hover .mobile-favorite-item-bg {
+            transform: scale(1.05);
+        }
+        
+        .mobile-favorite-item:hover {
+            border-color: #4a9eff;
+        }
+        
+        /* 移动端收藏项目标题 */
+        .mobile-favorite-item-title {
+            color: #f0f0f0;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* 移动端收藏项目描述 */
+        .mobile-favorite-item-desc {
+            color: #ddd;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            flex-grow: 1;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+        }
+        
+        /* 移动端收藏项目标签 */
+        .mobile-favorite-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .mobile-favorite-tag {
+            background-color: rgba(68, 68, 68, 0.8);
+            color: #ccc;
+            font-size: 0.65rem;
+            padding: 0.3rem 0.6rem;
+        }
+        
+        /* 移动端关于我页面 */
+        .mobile-about-page {
+            background-color: #1a1a1a;
+            padding: 2rem 1.5rem;
+        }
+        
+        /* 移动端关于我卡片容器 */
+        .mobile-about-card {
+            width: 100%;
+            max-width: 600px;
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            padding: 2rem 1.5rem;
+            border-radius: 0;
+        }
+        
+        /* 移动端关于我标题 */
+        .mobile-about-title {
+            color: #f0f0f0;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* 移动端关于我内容容器 */
+        .mobile-about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        /* 移动端头像区域 */
+        .mobile-about-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid #444;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .mobile-about-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 移动端个人信息 */
+        .mobile-about-info {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mobile-about-name {
+            color: #f0f0f0;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .mobile-about-role {
+            color: #4a9eff;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* 移动端个人描述 */
+        .mobile-about-description {
+            color: #ddd;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 100%;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* 移动端导航指示器 */
+        .mobile-nav-indicator {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 10;
+        }
+        
+        .mobile-nav-dots {
+            display: flex;
+            gap: 0.8rem;
+            background-color: rgba(42, 42, 42, 0.8);
+            border: 2px solid #444;
+            padding: 0.8rem 1.2rem;
+            border-radius: 30px;
+        }
+        
+        .mobile-nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #444;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .mobile-nav-dot.active {
+            background-color: #4a9eff;
+            transform: scale(1.2);
+        }
+        
+        /* 移动端导航按钮 */
+        .mobile-nav-button {
+            background-color: #2a2a2a;
+            border: 2px solid #444;
+            color: #f0f0f0;
+            font-family: 'Press Start 2P', cursive, monospace;
+            font-size: 0.8rem;
+            padding: 0.8rem 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 2rem;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .mobile-nav-button:hover {
+            background-color: #4a9eff;
+            border-color: #4a9eff;
+        }
+        
+        /* 移动端滚动提示 */
+        .mobile-scroll-hint {
+            color: #aaa;
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            animation: mobile-bounce 2s infinite;
+        }
+        
+        @keyframes mobile-bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-8px);}
+            60% {transform: translateY(-4px);}
+        }
+        
+        /* 移动端页面指示器 */
+        .mobile-page-indicator {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: #aaa;
+            font-size: 0.8rem;
+            z-index: 10;
+            background-color: rgba(42, 42, 42, 0.8);
+            border: 2px solid #444;
+            padding: 0.5rem 0.8rem;
+        }
+        
+        /* 移动端滚动条隐藏 */
+        body {
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        
+        body::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera*/
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 480px) {
+            .mobile-main-title {
+                font-size: 1.8rem;
+            }
+            
+            .mobile-skill-title,
+            .mobile-favorite-title,
+            .mobile-about-title {
+                font-size: 1.5rem;
+            }
+            
+            .mobile-page {
+                padding: 1rem;
+            }
+            
+            .mobile-skill-card,
+            .mobile-favorite-card,
+            .mobile-about-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .mobile-main-title {
+                font-size: 2.5rem;
+            }
+            
+            .mobile-skill-title,
+            .mobile-favorite-title,
+            .mobile-about-title {
+                font-size: 2rem;
+            }
+            
+            .mobile-page {
+                padding: 3rem;
+            }
+        }
+    </style>
+<link rel="stylesheet" href="fonts/fonts.css">
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- 移动端页面指示器 -->
+        <div class="mobile-page-indicator" id="mobilePageIndicator">1/4</div>
+        
+        <!-- 移动端导航指示器 -->
+        <div class="mobile-nav-indicator">
+            <div class="mobile-nav-dots">
+                <div class="mobile-nav-dot active" data-page="0"></div>
+                <div class="mobile-nav-dot" data-page="1"></div>
+                <div class="mobile-nav-dot" data-page="2"></div>
+                <div class="mobile-nav-dot" data-page="3"></div>
+            </div>
+        </div>
+        
+        <!-- 欢迎页面 -->
+        <section class="mobile-page mobile-welcome-page" id="mobileWelcomePage">
+            <div class="mobile-welcome-content">
+                <h1 class="mobile-main-title">Welcome to My Homepage</h1>
+                <p class="mobile-subtitle">一个并不太完美的个人空间</p>
+                
+                <!-- 移动端滚动提示 -->
+                <div class="mobile-scroll-hint">Swipe up or tap below to continue</div>
+                
+                <!-- 移动端导航按钮 -->
+                <button class="mobile-nav-button" id="mobileToSkillBtn">View Skills ↓</button>
+            </div>
+        </section>
+        
+        <!-- 技能树页面 -->
+        <section class="mobile-page mobile-skill-page" id="mobileSkillPage">
+            <div class="mobile-skill-card">
+                <h2 class="mobile-skill-title">My Skill Tree</h2>
+                
+                <div class="mobile-skills-container">
+                    <div class="mobile-skill-item">
+                        <div class="mobile-skill-name">HTML/CSS <span>Frontend Basics</span></div>
+                        <div class="mobile-progress-bar-container">
+                            <div class="mobile-progress-bar-fill" data-percent="90"></div>
+                            <div class="mobile-progress-percent">90%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-skill-item">
+                        <div class="mobile-skill-name">JavaScript <span>Frontend Logic</span></div>
+                        <div class="mobile-progress-bar-container">
+                            <div class="mobile-progress-bar-fill" data-percent="85"></div>
+                            <div class="mobile-progress-percent">85%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-skill-item">
+                        <div class="mobile-skill-name">Kotlin <span>Android development</span></div>
+                        <div class="mobile-progress-bar-container">
+                            <div class="mobile-progress-bar-fill" data-percent="91"></div>
+                            <div class="mobile-progress-percent">91%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-skill-item">
+                        <div class="mobile-skill-name">Node.js <span>Backend Runtime</span></div>
+                        <div class="mobile-progress-bar-container">
+                            <div class="mobile-progress-bar-fill" data-percent="75"></div>
+                            <div class="mobile-progress-percent">75%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-skill-item">
+                        <div class="mobile-skill-name">Python <span>General Purpose</span></div>
+                        <div class="mobile-progress-bar-container">
+                            <div class="mobile-progress-bar-fill" data-percent="88"></div>
+                            <div class="mobile-progress-percent">88%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-skill-item">
+                        <div class="mobile-skill-name">Java <span>Traditional Android dev</span></div>
+                        <div class="mobile-progress-bar-container">
+                            <div class="mobile-progress-bar-fill" data-percent="92"></div>
+                            <div class="mobile-progress-percent">92%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-skill-item">
+                        <div class="mobile-skill-name">flutter <span>Cross-platform dev</span></div>
+                        <div class="mobile-progress-bar-container">
+                            <div class="mobile-progress-bar-fill" data-percent="70"></div>
+                            <div class="mobile-progress-percent">70%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mobile-skill-item">
+                        <div class="mobile-skill-name">Linux <span>Server maintenance</span></div>
+                        <div class="mobile-progress-bar-container">
+                            <div class="mobile-progress-bar-fill" data-percent="78"></div>
+                            <div class="mobile-progress-percent">78%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 移动端导航按钮 -->
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+                    <button class="mobile-nav-button" id="mobileToWelcomeBtn1">↑ Home</button>
+                    <button class="mobile-nav-button" id="mobileToFavoriteBtn1">Favorites ↓</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 收藏页面 -->
+        <section class="mobile-page mobile-favorite-page" id="mobileFavoritePage">
+            <div class="mobile-favorite-card">
+                <h2 class="mobile-favorite-title">My Favorites</h2>
+                
+                <div class="mobile-favorites-grid">
+                    <!-- 收藏项目1 - 皮囊 -->
+                    <div class="mobile-favorite-item">
+                        <div class="mobile-favorite-item-bg" style="background-image: url('img/pinang.jpg');"></div>
+                        <h3 class="mobile-favorite-item-title">《PiNang》</h3>
+                        <p class="mobile-favorite-item-desc">I read this book when I was in Grade Two, and it made me re-examine the world And the meaning of life</p>
+                        <div class="mobile-favorite-tags">
+                            <span class="mobile-favorite-tag">life</span>
+                            <span class="mobile-favorite-tag">literature</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 收藏项目2 - rock -->
+                    <div class="mobile-favorite-item">
+                        <div class="mobile-favorite-item-bg" style="background-image: url('img/rock.png');"></div>
+                        <h3 class="mobile-favorite-item-title">rock</h3>
+                        <p class="mobile-favorite-item-desc">I like rock, whether it's China local rock or foreign classic rock, they won't be out of date, and the spirit of the bottom of the boat is what I yearn for.</p>
+                        <div class="mobile-favorite-tags">
+                            <span class="mobile-favorite-tag">music</span>
+                            <span class="mobile-favorite-tag">daily</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 收藏项目3 - EVA -->
+                    <div class="mobile-favorite-item">
+                        <div class="mobile-favorite-item-bg" style="background-image: url('img/EVA.jpeg');"></div>
+                        <h3 class="mobile-favorite-item-title">Neon Genesis Evangelion</h3>
+                        <p class="mobile-favorite-item-desc">It was also in my second year of high school that I came into contact with it. The barriers and contradictions between people were described so clearly, which greatly changed my mind.</p>
+                        <div class="mobile-favorite-tags">
+                            <span class="mobile-favorite-tag">Hard SF</span>
+                            <span class="mobile-favorite-tag">Next generation</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 收藏项目4 - 超时空辉夜姬！ -->
+                    <div class="mobile-favorite-item">
+                        <div class="mobile-favorite-item-bg" style="background-image: url('img/Cosmic Princess Kaguya.png');"></div>
+                        <h3 class="mobile-favorite-item-title">Cosmic Princess Kaguya！</h3>
+                        <p class="mobile-favorite-item-desc">A new movie this year, in which I saw the shadow of EVA, about how to reconcile with handwriting and JOJO's courage. This is a very good work.</p>
+                        <div class="mobile-favorite-tags">
+                            <span class="mobile-favorite-tag">Hard SF</span>
+                            <span class="mobile-favorite-tag">ACG</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 移动端导航按钮 -->
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+                    <button class="mobile-nav-button" id="mobileToSkillBtn2">↑ Skills</button>
+                    <button class="mobile-nav-button" id="mobileToAboutBtn1">About Me ↓</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 关于我页面 -->
+        <section class="mobile-page mobile-about-page" id="mobileAboutPage">
+            <div class="mobile-about-card">
+                <h2 class="mobile-about-title">About Me</h2>
+                
+                <div class="mobile-about-content">
+                    <!-- 头像区域 -->
+                    <div class="mobile-about-avatar">
+                        <!-- 您可以在这里替换为您自己的头像图片 -->
+                        <img src="img/me.jpg" alt="My Avatar">
+                    </div>
+                    
+                    <!-- 个人信息 -->
+                    <div class="mobile-about-info">
+                        <h3 class="mobile-about-name">谦谦TWT</h3>
+                        <p class="mobile-about-role">Android Developer & Tech Enthusiast</p>
+                    </div>
+                    
+                    <!-- 个人描述 -->
+                    <div class="mobile-about-description">
+                        <p>"What did you do today?"</p>
+                        
+                        <p>High school students who are confused and exploring are one of the lost people in the world.</p>
+                    </div>
+                </div>
+                
+                <!-- 移动端导航按钮 -->
+                <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem;">
+                    <button class="mobile-nav-button" id="mobileToFavoriteBtn2">↑ Favorites</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // 移动端JavaScript代码
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Mobile homepage loaded successfully.');
+            
+            // 强力禁用深色模式
+            function forceLightMode() {
+                document.documentElement.style.colorScheme = 'light';
+                document.documentElement.style.backgroundColor = '#ffffff';
+                document.body.style.colorScheme = 'light';
+                document.body.style.backgroundColor = '#ffffff';
+                document.body.style.color = '#333333';
+                
+                document.documentElement.classList.remove('dark-mode', 'dark', 'dark-theme');
+                document.body.classList.remove('dark-mode', 'dark', 'dark-theme');
+                
+                let metaThemeColor = document.querySelector('meta[name="theme-color"]');
+                if (!metaThemeColor) {
+                    metaThemeColor = document.createElement('meta');
+                    metaThemeColor.name = 'theme-color';
+                    document.head.appendChild(metaThemeColor);
+                }
+                metaThemeColor.content = '#ffffff';
+                
+                let metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+                if (!metaColorScheme) {
+                    metaColorScheme = document.createElement('meta');
+                    metaColorScheme.name = 'color-scheme';
+                    document.head.appendChild(metaColorScheme);
+                }
+                metaColorScheme.content = 'light only';
+            }
+            
+            // 初始调用
+            forceLightMode();
+            
+            // 监听系统颜色模式变化，立即覆盖
+            if (window.matchMedia) {
+                const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+                darkModeMediaQuery.addListener(function(e) {
+                    console.log('System color scheme changed, forcing light mode.');
+                    forceLightMode();
+                });
+            }
+            
+            // 移动端页面元素
+            const mobileWelcomePage = document.getElementById('mobileWelcomePage');
+            const mobileSkillPage = document.getElementById('mobileSkillPage');
+            const mobileFavoritePage = document.getElementById('mobileFavoritePage');
+            const mobileAboutPage = document.getElementById('mobileAboutPage');
+            const mobilePageIndicator = document.getElementById('mobilePageIndicator');
+            const mobileNavDots = document.querySelectorAll('.mobile-nav-dot');
+            
+            // 移动端按钮元素
+            const mobileToSkillBtn = document.getElementById('mobileToSkillBtn');
+            const mobileToWelcomeBtn1 = document.getElementById('mobileToWelcomeBtn1');
+            const mobileToFavoriteBtn1 = document.getElementById('mobileToFavoriteBtn1');
+            const mobileToSkillBtn2 = document.getElementById('mobileToSkillBtn2');
+            const mobileToAboutBtn1 = document.getElementById('mobileToAboutBtn1');
+            const mobileToFavoriteBtn2 = document.getElementById('mobileToFavoriteBtn2');
+            
+            // 移动端页面数组
+            const mobilePages = [mobileWelcomePage, mobileSkillPage, mobileFavoritePage, mobileAboutPage];
+            let currentMobilePageIndex = 0;
+            
+            // 更新页面指示器和导航点
+            function updateMobilePageIndicator() {
+                mobilePageIndicator.textContent = `${currentMobilePageIndex + 1}/4`;
+                
+                // 更新导航点
+                mobileNavDots.forEach((dot, index) => {
+                    if (index === currentMobilePageIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+                
+                // 平滑滚动到当前页面
+                mobilePages[currentMobilePageIndex].scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+            
+            // 初始化页面指示器
+            updateMobilePageIndicator();
+            
+            // 导航到指定页面
+            function goToMobilePage(pageIndex) {
+                if (pageIndex < 0 || pageIndex >= mobilePages.length) return;
+                
+                // 更新当前页面索引
+                currentMobilePageIndex = pageIndex;
+                
+                // 更新页面指示器和导航点
+                updateMobilePageIndicator();
+                
+                // 如果是技能页面，启动进度条动画
+                if (pageIndex === 1) {
+                    setTimeout(animateMobileProgressBars, 500);
+                }
+                
+                console.log(`Switched to mobile page ${pageIndex + 1}`);
+            }
+            
+            // 导航到下一页
+            function goToNextMobilePage() {
+                const nextPageIndex = (currentMobilePageIndex + 1) % mobilePages.length;
+                goToMobilePage(nextPageIndex);
+            }
+            
+            // 导航到上一页
+            function goToPrevMobilePage() {
+                const prevPageIndex = (currentMobilePageIndex - 1 + mobilePages.length) % mobilePages.length;
+                goToMobilePage(prevPageIndex);
+            }
+            
+            // 按钮点击事件
+            mobileToSkillBtn.addEventListener('click', function() {
+                goToMobilePage(1);
+            });
+            
+            mobileToWelcomeBtn1.addEventListener('click', function() {
+                goToMobilePage(0);
+            });
+            
+            mobileToFavoriteBtn1.addEventListener('click', function() {
+                goToMobilePage(2);
+            });
+            
+            mobileToSkillBtn2.addEventListener('click', function() {
+                goToMobilePage(1);
+            });
+            
+            mobileToAboutBtn1.addEventListener('click', function() {
+                goToMobilePage(3);
+            });
+            
+            mobileToFavoriteBtn2.addEventListener('click', function() {
+                goToMobilePage(2);
+            });
+            
+            // 导航点点击事件
+            mobileNavDots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    goToMobilePage(index);
+                });
+            });
+            
+            // 进度条动画函数
+            function animateMobileProgressBars() {
+                const progressBars = document.querySelectorAll('.mobile-progress-bar-fill');
+                progressBars.forEach(bar => {
+                    const percent = bar.getAttribute('data-percent');
+                    bar.style.width = percent + '%';
+                });
+            }
+            
+            // 触摸滑动事件处理 - 优化灵敏度
+            let touchStartY = 0;
+            let touchEndY = 0;
+            let touchStartTime = 0;
+            let isScrolling = false;
+            
+            function handleTouchStart(e) {
+                touchStartY = e.changedTouches[0].screenY;
+                touchStartTime = Date.now();
+                isScrolling = false;
+            }
+            
+            function handleTouchMove(e) {
+                // 防止默认滚动行为
+                if (!isScrolling) {
+                    isScrolling = true;
+                }
+            }
+            
+            function handleTouchEnd(e) {
+                if (!isScrolling) return;
+                
+                touchEndY = e.changedTouches[0].screenY;
+                const touchEndTime = Date.now();
+                handleSwipe(touchEndTime);
+            }
+            
+            function handleSwipe(touchEndTime) {
+                const swipeThreshold = 70; // 增加滑动阈值，从30增加到100像素
+                const timeThreshold = 300; // 时间阈值，300毫秒内完成滑动
+                const minSwipeDistance = 60; // 最小滑动距离
+                const swipeDistance = Math.abs(touchStartY - touchEndY);
+                const swipeTime = touchEndTime - touchStartTime;
+                const difference = touchStartY - touchEndY;
+                
+                // 判断滑动距离是否超过阈值，并且滑动时间在合理范围内
+                if (swipeDistance > minSwipeDistance && swipeDistance > swipeThreshold && swipeTime < timeThreshold) {
+                    // 向下滑动（从下往上滑） - 前往下一页
+                    if (difference > 0) {
+                        goToNextMobilePage();
+                    } else {
+                        // 向上滑动（从上往下滑） - 前往上一页
+                        goToPrevMobilePage();
+                    }
+                } else if (swipeDistance > 200) {
+                    // 如果滑动距离很长（超过200像素），即使速度慢一点也触发
+                    if (difference > 0) {
+                        goToNextMobilePage();
+                    } else {
+                        goToPrevMobilePage();
+                    }
+                }
+                // 如果滑动距离不足，不触发页面切换
+            }
+            
+            // 添加触摸事件监听
+            document.addEventListener('touchstart', handleTouchStart, { passive: true });
+            document.addEventListener('touchmove', handleTouchMove, { passive: true });
+            document.addEventListener('touchend', handleTouchEnd, { passive: true });
+            
+            // 鼠标滚轮事件处理（在移动端某些设备上可能支持）
+            let wheelTimeout = null;
+            let wheelStartY = 0;
+            let wheelDistance = 0;
+            
+            function handleWheelStart(e) {
+                wheelStartY = e.clientY || e.pageY;
+                wheelDistance = 0;
+            }
+            
+            function handleWheelMove(e) {
+                if (wheelStartY === 0) return;
+                
+                const currentY = e.clientY || e.pageY;
+                wheelDistance = Math.abs(currentY - wheelStartY);
+            }
+            
+            function handleWheelEvent(e) {
+                // 防止默认滚动行为
+                e.preventDefault();
+                
+                const wheelDelta = e.deltaY || e.detail || (-e.wheelDelta);
+                wheelDistance += Math.abs(wheelDelta);
+                
+                // 防抖处理
+                if (wheelTimeout) {
+                    clearTimeout(wheelTimeout);
+                }
+                
+                wheelTimeout = setTimeout(() => {
+                    // 增加滚轮触发阈值
+                    if (wheelDistance > 120) { // 从原来的无限制增加到120像素
+                        if (wheelDelta > 0) {
+                            // 向下滚动 - 前往下一页
+                            goToNextMobilePage();
+                        } else {
+                            // 向上滚动 - 前往上一页
+                            goToPrevMobilePage();
+                        }
+                    }
+                    
+                    wheelTimeout = null;
+                    wheelStartY = 0;
+                    wheelDistance = 0;
+                }, 200);
+            }
+            
+            // 添加滚轮事件监听
+            document.addEventListener('wheel', handleWheelEvent, { passive: false });
+            
+            // 键盘事件支持
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+                    e.preventDefault();
+                    goToNextMobilePage();
+                } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                    e.preventDefault();
+                    goToPrevMobilePage();
+                } else if (e.key === 'Home') {
+                    e.preventDefault();
+                    goToMobilePage(0);
+                } else if (e.key === 'End') {
+                    e.preventDefault();
+                    goToMobilePage(3);
+                }
+            });
+            
+            // 控制台信息
+            console.log('Mobile homepage loaded successfully.');
+            console.log('Navigation methods:');
+            console.log('1. Swipe up/down (100px minimum distance)');
+            console.log('2. Tap navigation dots at bottom');
+            console.log('3. Use navigation buttons on each page');
+            console.log('4. Keyboard: Arrow keys, Space, Home, End');
+            console.log('Optimized: Increased swipe sensitivity threshold to prevent accidental page switching');
+        });
+        
+        // 页面可见性变化时也强制浅色模式
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                setTimeout(function() {
+                    document.documentElement.style.colorScheme = 'light';
+                    document.body.style.colorScheme = 'light';
+                }, 100);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5bd39977d6800a5',t:'MTc5NDkwMjY2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5bd39977d6800a5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
