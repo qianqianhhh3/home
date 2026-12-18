@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Scope from '../components/Scope.astro';
+import ProjectFeature from '../components/ProjectFeature.astro';
+---
+<Base title="TWT. — Personal space" page="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-stage">
+      <div class="hero-title-wrap">
+        <h1 id="hero-title" class="hero-title"><span class="hero-letters">TWT<span class="hero-period">.</span></span></h1>
+      </div>
+      <Scope />
+      <div class="hero-identity">
+        <p class="hero-role">Android developer<span class="slash"> /</span><br/>Open source</p>
+        <p class="hero-description" lang="zh-Hans">一个并不太完美的个人空间。</p>
+      </div>
+      <div class="hero-bottom">
+        <a href="#work" class="text-link hero-cta">Selected work <span aria-hidden="true">↓</span></a>
+        <span class="hero-signature" lang="zh-Hans">一个并不太完美的个人空间。</span>
+      </div>
+    </div>
+  </section>
+  <section id="work" class="home-work paper">
+    <div class="shell">
+      <div class="section-header" data-reveal>
+        <h2 class="display-title">Work<span>.</span></h2>
+        <p>What I make, break, <br/>and build again.</p>
+      </div>
+      <ProjectFeature compact />
+    </div>
+  </section>
+  <section class="home-archive" aria-labelledby="archive-heading">
+    <div class="shell archive-teaser">
+      <div data-reveal>
+        <p class="eyebrow">A personal collection</p>
+        <h2 id="archive-heading" class="display-title">Archive.</h2>
+        <p class="teaser-copy">The things that stayed with me.</p>
+        <a href="/archive/" class="text-link">Open archive <span class="arrow-ne" aria-hidden="true"></span></a>
+      </div>
+      <figure class="teaser-figure"><a href="/archive/" class="teaser-image" aria-label="Browse the archive"><img src="/img/archive-cover.webp" alt="Historical photograph of film reel canisters in the American Center Library" width="1280" height="965" loading="lazy" decoding="async" /><span>Animation / Literature / Music</span></a><figcaption class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:America_Center_Library_historical_photo_of_film_reel_canister_shelving.jpg" rel="external noreferrer" target="_blank">America Center Library · U.S. Embassy Finland / Public domain</a></figcaption></figure>
+    </div>
+  </section>
+  <section class="home-about paper">
+    <div class="shell home-about-inner" data-reveal>
+      <div><p class="eyebrow">Behind the screen</p><h2 class="display-title">About.</h2></div>
+      <div><p class="teaser-copy">I make things, take them apart, and build them again.</p><a href="/about/" class="text-link">More about me <span class="arrow-ne" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+</Base>

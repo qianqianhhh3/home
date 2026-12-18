@@ -1,0 +1,39 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/unbounded';
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  theme?: 'dark' | 'light';
+  page: 'home' | 'work' | 'archive' | 'about' | '404';
+}
+const { title, description = 'TWT — Android developer. Open-source software, experiments and things worth remembering.', theme = 'dark', page } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={theme === 'dark' ? '#080808' : '#f5f5f5'} />
+    <meta name="color-scheme" content={theme} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/icon.png" />
+    <title>{title}</title>
+  </head>
+  <body data-page={page}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Navigation current={page}/>
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

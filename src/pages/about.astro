@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About. — TWT" page="about" description="About TWT, an Android developer exploring open source, systems and creative software.">
+  <section class="shell inner-page about-page">
+    <header class="page-intro">
+      <h1 class="display-title page-title">About.</h1>
+      <p class="page-deck">A work in <br/>progress.</p>
+    </header>
+    <div class="about-grid">
+      <div class="about-copy" data-reveal>
+        <div class="about-name"><span lang="zh-Hans">谦谦</span><span> / TWT</span></div>
+        <h2>Android developer.<br/> I make things, take them apart, and build them again.</h2>
+        <p>I build native Android apps, explore Linux and systems, and turn ideas into software. Most of what I make lives on GitHub.</p>
+        <a class="text-link" href="https://github.com/qianqianhhh3">GitHub <span class="arrow-ne" aria-hidden="true"></span></a>
+      </div>
+      <figure class="about-art" aria-label="Decorative waveform visualization">
+        <canvas id="about-wave" aria-hidden="true"></canvas>
+        <figcaption>Signal study</figcaption>
+      </figure>
+    </div>
+    <section class="toolkit" id="skills" aria-labelledby="toolkit-title">
+      <h2 class="subheading" id="toolkit-title">Toolkit.</h2>
+      <div class="toolkit-row"><span>Android</span><p>Kotlin / Java / Jetpack Compose / Gradle</p></div>
+      <div class="toolkit-row"><span>Systems</span><p>Linux / Shell / Git</p></div>
+      <div class="toolkit-row"><span>Web</span><p>HTML / CSS / TypeScript</p></div>
+      <div class="toolkit-row"><span>Exploring</span><p>Python / Flutter</p></div>
+    </section>
+  </section>
+</Base>
+<script>
+  import '../scripts/wave';
+</script>

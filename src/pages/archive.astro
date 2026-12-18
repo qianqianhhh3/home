@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+const archive = [
+  {
+    type:'Literature',title:'皮囊',subtitle:'Pi Nang',lang:'zh-Hans',
+    image:'/img/archive-literature.webp',alt:'Tidal flats of Anhai Bay, looking toward Dongshi in Fujian',width:1280,height:960,
+    description:'A book that made me question the ordinary things in life and see the world a little differently.',className:'book-entry',
+    credit:{caption:'Anhai Bay, toward Dongshi — the author’s hometown',author:'Vmenkov',source:'https://commons.wikimedia.org/wiki/File:Anhai_Bay_-_DSCF8849.JPG',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/'},
+  },
+  {
+    type:'Music / Chinese rock',title:'Oh! Dirty Fingers',subtitle:'脏手指',lang:'en',
+    image:'/img/archive-rock.webp',alt:'Ale Amazonia playing drums with Oh! Dirty Fingers at Modernsky Lab in Shanghai',width:1280,height:1024,
+    description:'Chinese and classic rock. I’m drawn to its honesty and refusal to compromise.',className:'music-entry',
+    credit:{caption:'Live in Shanghai, 2018',author:'J.L.',source:'https://commons.wikimedia.org/wiki/File:Ale_Amazonia_2.jpg',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
+  },
+  {
+    type:'Animation',title:'Neon Genesis Evangelion',subtitle:'',lang:'en',
+    image:'/img/eva.webp',alt:'Blue and white concentric-line portrait of Rei Ayanami',width:1536,height:1536,
+    description:'The distance between people, their contradictions, and the struggle to understand one another.',className:'eva-entry',
+    official:'https://www.evangelion.jp/news/eva_bdboxse/',
+  },
+  {
+    type:'Animation',title:'Hellsing',subtitle:'',lang:'en',
+    image:'/img/hellsing.webp',alt:'Hellsing character illustration signed KSUWABE',width:1087,height:1536,
+    description:'Gothic imagery, dark humor, and the thin line between humanity and monstrosity.',className:'hellsing-entry',
+    artworkCredit:'Artwork signed KSUWABE',
+  },
+  {
+    type:'Animation',title:'Cosmic Princess Kaguya!',subtitle:'',lang:'en',
+    image:'/img/kaguya.webp',alt:'An illustration associated with Cosmic Princess Kaguya',width:800,height:637,
+    description:'Echoes of EVA, alongside a story of reconciliation and courage.',className:'kaguya-entry',
+  },
+];
+---
+<Base title="Archive. — TWT" theme="light" page="archive" description="A personal collection of books, music, animation and things that stayed with me.">
+  <section class="shell inner-page archive-page">
+    <header class="page-intro">
+      <h1 class="display-title page-title">Archive.</h1>
+      <p class="page-deck">Things that stayed <br/>with me.</p>
+    </header>
+    <div class="archive-layout">
+      {archive.map((item) => <article class:list={['archive-entry', item.className]} data-reveal>
+        <figure class="archive-figure">
+          <div class="archive-image"><img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" /></div>
+          {item.credit && <figcaption class="photo-credit">
+            <a href={item.credit.source} rel="external noreferrer" target="_blank">{item.credit.caption} · {item.credit.author}</a>
+            <span aria-hidden="true"> / </span><a href={item.credit.licenseUrl} rel="external noreferrer" target="_blank">{item.credit.license}</a>
+          </figcaption>}
+          {item.official && <figcaption class="photo-credit"><a href={item.official} rel="external noreferrer" target="_blank">TV series / 1995 · Official work page</a></figcaption>}
+          {item.artworkCredit && <figcaption class="photo-credit">{item.artworkCredit}</figcaption>}
+        </figure>
+        <div class="archive-label"><span>{item.type}</span><span aria-hidden="true"></span></div>
+        <h2 lang={item.lang}>{item.title}{item.subtitle && <small lang={item.lang === 'en' ? 'zh-Hans' : 'en'}>{item.subtitle}</small>}</h2>
+        <p>{item.description}</p>
+      </article>)}
+    </div>
+  </section>
+</Base>

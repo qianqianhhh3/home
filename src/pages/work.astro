@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectFeature from '../components/ProjectFeature.astro';
+---
+<Base title="Work. — TWT" theme="light" page="work" description="Open-source Android projects and experiments by TWT.">
+  <section class="shell inner-page">
+    <header class="page-intro">
+      <h1 class="display-title page-title">Work.</h1>
+      <p class="page-deck">Things I make, break, <br/>and build again.</p>
+    </header>
+    <ProjectFeature />
+    <div class="project-notes" data-reveal>
+      <h2 class="subheading">Built for the details.</h2>
+      <p>Native Android UI, a customizable player, dynamic artwork, and motion that responds to the music-playing experience. A project shaped by trying things out and refining them.</p>
+    </div>
+    <section class="other-work" aria-labelledby="other-heading">
+      <h2 id="other-heading" class="subheading">Other work</h2>
+      <a class="index-row" href="https://github.com/qianqianhhh3/home" data-reveal><span><strong>home</strong><small>This space. A static, experimental website.</small></span><span class="index-meta">Web</span><span class="arrow-ne" aria-hidden="true"></span></a>
+      <a class="index-row" href="https://github.com/qianqianhhh3/Elysia-DSU-Multi-SystemManager" data-reveal><span><strong>DSU Multi-SystemManager</strong><small>A maintained fork for switching and debugging Android systems.</small></span><span class="index-meta">Shell</span><span class="arrow-ne" aria-hidden="true"></span></a>
+      <a class="text-link" href="https://github.com/qianqianhhh3">All repositories <span class="arrow-ne" aria-hidden="true"></span></a>
+    </section>
+  </section>
+</Base>

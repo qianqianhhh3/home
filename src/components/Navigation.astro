@@ -1,0 +1,14 @@
+---
+interface Props { current: string }
+const { current } = Astro.props;
+const pages = [{id:'work',label:'Work',href:'/work/'},{id:'archive',label:'Archive',href:'/archive/'},{id:'about',label:'About',href:'/about/'}];
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="wordmark" aria-label="TWT home" aria-current={current === 'home' ? 'page' : undefined}>TWT<span>.</span></a>
+    <nav aria-label="Primary navigation">
+      {pages.map(({id,label,href}) => <a href={href} aria-current={current === id ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <a class="nav-github" href="https://github.com/qianqianhhh3">GitHub <span class="arrow-ne" aria-hidden="true"></span></a>
+  </div>
+</header>

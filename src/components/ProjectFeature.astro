@@ -1,0 +1,21 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<article class:list={['project-feature', {compact}]} id="jianyin">
+  <div class="project-lead" data-reveal>
+    <p class="eyebrow">Featured project / Android</p>
+    <h2 class="project-title">jianyin<span>.</span><span class="project-zh" lang="zh-Hans">简音</span></h2>
+    <p class="project-intro">A native music player. An ongoing experiment in interface design, motion and the way we listen.</p>
+    <a class="text-link" href="https://github.com/qianqianhhh3/jianyin">Repository <span class="arrow-ne" aria-hidden="true"></span></a>
+  </div>
+  <div class="project-visual" data-reveal>
+    <figure class="device-shot shot-home"><img src="/img/jianyin-home.webp" alt="Jianyin home screen" width="440" height="959" loading="lazy" decoding="async" /></figure>
+    <figure class="device-shot shot-player"><img src="/img/jianyin-player.webp" alt="Jianyin full-screen music player" width="440" height="959" loading="lazy" decoding="async" /></figure>
+    <p class="project-caption">Home / Now playing</p>
+  </div>
+  <div class="project-tech">
+    <span>Kotlin / Jetpack Compose / Mochi</span>
+    {compact && <a href="/work/" class="text-link">More work <span class="arrow-ne" aria-hidden="true"></span></a>}
+  </div>
+</article>

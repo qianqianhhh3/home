@@ -1,0 +1,37 @@
+TWT — Image credits
+
+archive-literature.webp
+Anhai Bay - DSCF8849.JPG — Vmenkov
+Source: https://commons.wikimedia.org/wiki/File:Anhai_Bay_-_DSCF8849.JPG
+License: CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+Photograph of Anhai Bay looking toward Dongshi, Fujian, not the book cover.
+Changes: resized and converted to WebP; displayed in grayscale and cropped responsively.
+
+archive-rock.webp
+Ale Amazonia 2.jpg — J.L.
+Source: https://commons.wikimedia.org/wiki/File:Ale_Amazonia_2.jpg
+License: CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+The photograph depicts Oh! Dirty Fingers at Modernsky Lab, Shanghai, 2018.
+Changes: resized and converted to WebP; cropped responsively.
+
+archive-cover.webp
+America Center Library historical photo of film reel canister shelving.jpg — U.S. Embassy Finland (usembfinland)
+Source: https://commons.wikimedia.org/wiki/File:America_Center_Library_historical_photo_of_film_reel_canister_shelving.jpg
+Marked public domain on Wikimedia Commons (U.S. government work).
+Changes: resized and converted to WebP; cropped responsively.
+
+The CC BY-SA photographs and their modified versions are distributed under their respective licenses above.
+These licenses do not imply endorsement or license third-party trademarks.
+eva.webp
+Rei Ayanami illustration — supplied by the site author (128364.jpg attachment; WebP bytes received).
+The source artwork and its color profile are preserved. Displayed in grayscale by default.
+
+hellsing.webp
+Hellsing illustration — supplied by the site author (8843.jpg attachment; WebP bytes received).
+Visible artist signature: KSUWABE. Signature and original image bytes preserved.
+Displayed in grayscale by default.
+
+The artwork above has not been assigned a new reuse license. The site author should verify the original artists' permissions before public deployment.
+The original project hero.png, Kaguya image and jianyin screenshots are retained from the supplied project assets.
